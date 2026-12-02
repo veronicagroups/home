@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/pagemotion.Mg1tt33p.js","_astro/reveal.z4o6e4Eq.js","_astro/app.BrJK0YYW.js","_astro/ScrollTrigger.kZaVfF_-.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DHhhL8Zf.js";requestAnimationFrame(()=>setTimeout(()=>e(()=>import(`./pagemotion.Mg1tt33p.js`).then(e=>e.init()),__vite__mapDeps([0,1,2,3])),0));
