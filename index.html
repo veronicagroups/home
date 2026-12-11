@@ -2,16 +2,26 @@
 <html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Veronica Groups | More than just marketing</title><meta content="At Veronica Groups, we don't just focus on how your brand looks. We focus on how it communicates, connects and performs." name="description"/><meta content="max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Veronica Groups" property="og:site_name"/><meta content="Veronica Groups | More than just marketing" property="og:title"/><meta content="At Veronica Groups, we don't just focus on how your brand looks. We focus on how it communicates, connects and performs." property="og:description"/><meta content="og/og-home-q2490d95591.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Veronica Groups | More than just marketing" name="twitter:title"/><meta content="At Veronica Groups, we don't just focus on how your brand looks. We focus on how it communicates, connects and performs." name="twitter:description"/><meta content="og/og-home-q2490d95591.jpg" name="twitter:image"/><link href="icons/favicon.ico" rel="icon" sizes="32x32"/><link href="icons/favicon.svg" rel="icon" type="image/svg+xml"/><link href="icons/apple-touch-icon.png" rel="apple-touch-icon"/><link href="icons/site.webmanifest" rel="manifest"/><meta content="#0E0D0C" name="theme-color"/><link as="font" crossorigin="" href="fonts/GeneralSans-Light.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="fonts/GeneralSans-MediumItalic.woff2" rel="preload" type="font/woff2"/><script>
 /* before first paint: theme, JS and motion flags, loader or page-transition arrival */
 (function(){
-  var r=document.documentElement,q=new URLSearchParams(location.search),c=r.classList,s=window.sessionStorage;
+  var r=document.documentElement,c=r.classList,q;
   c.add("js");
-  try{if(localStorage.getItem("theme")==="light"||q.get("mode")==="light")c.add("light")}catch(e){}
-  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{q=new URLSearchParams(location.search)}catch(e){q={get:function(){return null}}}
+  /* Phones often block storage (in-app browsers, file/content:// previews, private mode) and even
+     READING window.sessionStorage can throw. Never touch it unguarded or this whole script dies. */
+  var s=null;try{s=window.sessionStorage}catch(e){}
+  try{if(localStorage.getItem("theme")==="light")c.add("light")}catch(e){}
+  if(q.get("mode")==="light")c.add("light");
+  /* reduced-motion is honoured (many phones have it switched on); add ?motion=on to the URL to override */
+  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches&&q.get("motion")!=="on";
   if(rm)c.add("rm");
-  try{
-    var v=s.getItem("veil");
-    if(v){s.removeItem("veil");if(!rm){c.add("veil-in");window.__veil=v}}
-    if(!rm&&r.dataset.loader!=="off"&&s.getItem("seen")!=="1"){s.setItem("seen","1");if(!v){c.add("intro");var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="/fonts/commit-mono-700.woff2";document.head.append(f)}}
-  }catch(e){}
+  /* true = loader plays on every page load. false = only once per browser tab session (old behaviour) */
+  var LOADER_EVERY_LOAD=true;
+  var v=null,seen=false;
+  try{if(s){v=s.getItem("veil");if(v)s.removeItem("veil");seen=!LOADER_EVERY_LOAD&&s.getItem("seen")==="1";s.setItem("seen","1")}}catch(e){}
+  if(v&&!rm){c.add("veil-in");window.__veil=v}
+  if(!rm&&r.dataset.loader!=="off"&&!seen&&!v){
+    c.add("intro");
+    try{var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="/fonts/commit-mono-700.woff2";document.head.append(f)}catch(e){}
+  }
   if(!rm&&!c.contains("intro")){c.add("enter");setTimeout(function(){c.remove("enter")},3000)}
 })();
 </script><script>
@@ -26,7 +36,62 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
 
 .ed{border:1px solid var(--line);border-radius:.625rem;transition:border-color .5s;overflow:hidden}
 /* Why Us section */
-#why-us{padding:6.5rem 0 3.5rem}#why-us .sh{justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem;display:flex}#why-us .ed{display:grid;grid-template-rows:2.875rem auto 2.125rem;background:var(--bg)}#why-us .tabs{background:var(--cell);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;position:relative}#why-us .tabs button{align-items:center;gap:calc(.625*var(--t));padding:0 calc(1.25*var(--t));height:2.875rem;border-right:1px solid var(--line);border-bottom:1px solid transparent;font:400 calc(.8125*var(--t))/1 "Commit Mono",monospace;color:var(--com);transition:color .25s,background .25s;display:flex;position:relative;text-align:left}#why-us .tabs button i{background:var(--flare);border-radius:50%;width:.4375rem;height:.4375rem;flex:none;transition:transform .25s cubic-bezier(.2,.7,.2,1);transform:scale(0)}#why-us .tabs button:hover{color:var(--fg);background:var(--bg)}#why-us .tabs button.on,#why-us .tabs button[aria-selected="true"]{color:var(--fg);background:var(--bg)}#why-us .tabs button.on i,#why-us .tabs button[aria-selected="true"] i{transform:scale(1)}#why-us .tabs button b{font:500 calc(.9375*var(--t))/1.2 "General Sans",sans-serif;letter-spacing:-.005em}#why-us .main{display:grid;grid-template-columns:22rem 1fr;min-height:0}#why-us .why-list{border-right:1px solid var(--line);display:flex;flex-direction:column}#why-us .why-item{border-bottom:1px solid var(--line);padding:1.25rem 1.5rem;text-align:left;transition:background .25s,border-color .25s;display:flex;flex-direction:column;gap:.35rem;position:relative}#why-us .why-item:last-child{border-bottom:0}#why-us .why-item:hover{background:var(--cell)}#why-us .why-item.on{background:var(--cell);box-shadow:inset 3px 0 0 var(--flare)}#why-us .why-item .idx{font:400 calc(.75*var(--t))/1 "Commit Mono",monospace;color:var(--com)}#why-us .why-item.on .idx{color:var(--flt)}#why-us .why-item .ttl{font-size:calc(1.0625*var(--t));font-weight:500;color:var(--fg);line-height:1.35}#why-us .why-detail{padding:2rem 2.25rem;display:flex;flex-direction:column;justify-content:center;gap:.875rem}#why-us .why-detail .rk{font:400 calc(.75*var(--t))/1.2 "Commit Mono",monospace;color:var(--com)}#why-us .why-detail h3{font-size:2rem;font-weight:400;line-height:2.4rem;letter-spacing:-.025em;color:var(--fg)}#why-us .why-detail p{font-size:calc(1.125*var(--t));line-height:1.65;color:var(--body);max-width:44rem}#why-us .stat{padding:0 calc(1.25*var(--t));height:2.125rem;background:var(--cell);border-top:1px solid var(--line);font:400 calc(.75*var(--t))/1 "Commit Mono",monospace;color:var(--com);justify-content:space-between;align-items:center;display:flex}#why-us .stat a{color:var(--fg)}@media (width<=900px){#why-us{padding:4.5rem 0 2.5rem}#why-us .sh{flex-direction:column;align-items:flex-start;gap:.75rem}#why-us .main{grid-template-columns:1fr}#why-us .why-list{border-right:0;border-bottom:1px solid var(--line)}#why-us .why-detail{padding:1.5rem 1.25rem}#why-us .why-detail h3{font-size:1.5rem;line-height:1.9rem}}
+/* Why Us section */
+#why-us { padding: 6.5rem 0 3.5rem; }
+#why-us .sh { justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2rem; display: flex; }
+#why-us .ed { display: grid; grid-template-rows: 2.875rem auto 2.125rem; background: var(--bg); }
+#why-us .tabs { background: var(--cell); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; position: relative; }
+#why-us .tabs button { align-items: center; gap: calc(.625*var(--t)); padding: 0 calc(1.25*var(--t)); height: 2.875rem; border-right: 1px solid var(--line); border-bottom: 1px solid transparent; font: 400 calc(.8125*var(--t))/1 "Commit Mono", monospace; color: var(--com); transition: color .25s, background .25s; display: flex; position: relative; text-align: left; }
+#why-us .tabs button i { background: var(--flare); border-radius: 50%; width: .4375rem; height: .4375rem; flex: none; transition: transform .25s cubic-bezier(.2,.7,.2,1); transform: scale(0); }
+#why-us .tabs button:hover { color: var(--fg); background: var(--bg); }
+#why-us .tabs button.on, #why-us .tabs button[aria-selected="true"] { color: var(--fg); background: var(--bg); }
+#why-us .tabs button.on i, #why-us .tabs button[aria-selected="true"] i { transform: scale(1); }
+#why-us .tabs button b { font: 500 calc(.9375*var(--t))/1.2 "General Sans", sans-serif; letter-spacing: -.005em; }
+
+#why-us .main { display: grid; grid-template-columns: 22rem 1fr; min-height: 0; }
+#why-us .why-list { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+#why-us .why-item { border-bottom: 1px solid var(--line); padding: 1.25rem 1.5rem; text-align: left; transition: background .25s, border-color .25s; display: flex; flex-direction: column; gap: .35rem; position: relative; width: 100%; }
+#why-us .why-item:last-child { border-bottom: 0; }
+#why-us .why-item:hover { background: var(--cell); }
+#why-us .why-item.on { background: var(--cell); box-shadow: inset 3px 0 0 var(--flare); }
+#why-us .why-item-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: .75rem; }
+#why-us .why-item-meta { display: flex; flex-direction: column; gap: .35rem; }
+#why-us .why-item .idx { font: 400 calc(.75*var(--t))/1 "Commit Mono", monospace; color: var(--com); }
+#why-us .why-item.on .idx { color: var(--flt); }
+#why-us .why-item .ttl { font-size: calc(1.0625*var(--t)); font-weight: 500; color: var(--fg); line-height: 1.35; }
+#why-us .why-item .mob-icon { display: none; font: 400 calc(1.125*var(--t))/1 "Commit Mono", monospace; color: var(--com); transition: transform .25s, color .25s; }
+#why-us .why-item .mob-desc { display: none; }
+
+#why-us .why-detail { padding: 2rem 2.25rem; display: flex; flex-direction: column; justify-content: center; gap: .875rem; }
+#why-us .why-detail .rk { font: 400 calc(.75*var(--t))/1.2 "Commit Mono", monospace; color: var(--com); }
+#why-us .why-detail h3 { font-size: 2rem; font-weight: 400; line-height: 2.4rem; letter-spacing: -.025em; color: var(--fg); }
+#why-us .why-detail p { font-size: calc(1.125*var(--t)); line-height: 1.65; color: var(--body); max-width: 44rem; }
+
+#why-us .stat { padding: 0 calc(1.25*var(--t)); height: 2.125rem; background: var(--cell); border-top: 1px solid var(--line); font: 400 calc(.75*var(--t))/1 "Commit Mono", monospace; color: var(--com); justify-content: space-between; align-items: center; display: flex; gap: .75rem; }
+#why-us .stat a { color: var(--fg); flex: none; }
+#why-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Mobile-friendly inline accordion layout */
+@media (width <= 900px) {
+  #why-us { padding: 4.5rem 0 2.5rem; }
+  #why-us .sh { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  #why-us .ed { grid-template-rows: auto 2.375rem; }
+  #why-us .tabs,
+  #why-us .why-detail { display: none; }
+  #why-us .main { grid-template-columns: 1fr; }
+  #why-us .why-list { border-right: 0; }
+  #why-us .why-item { padding: 1.25rem; gap: .625rem; }
+  #why-us .why-item .mob-icon { display: inline-block; }
+  #why-us .why-item.on .mob-icon { color: var(--flt); transform: rotate(45deg); }
+  #why-us .why-item.on .mob-desc {
+    display: block;
+    font-size: calc(.9375*var(--t));
+    line-height: 1.6;
+    color: var(--body);
+    padding-top: .25rem;
+  }
+  #why-us .stat { padding: 0 1rem; height: 2.375rem; }
+}
 
 /* Services section */
 #services{padding:7.5rem 0 5rem}#services .sh{justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2.25rem;display:flex}#services .sh p{font-size:calc(1.125*var(--t));line-height:calc(1.65*var(--t));color:var(--body);max-width:calc(34*var(--t))}.sg{background:var(--line);border:1px solid var(--line);border-radius:.625rem;grid-template-columns:repeat(3,1fr);gap:1px;transition:background .5s,border-color .5s;display:grid;overflow:hidden}.sc{background:var(--bg);flex-direction:column;transition:background .5s;display:flex;position:relative}.sc:hover{background:var(--cell)}.sc .tx{padding:1.5rem 1.75rem;display:flex;flex-direction:column;height:100%}.sc .r1{justify-content:space-between;align-items:center;margin-bottom:1rem;display:flex}.sc .num{font:400 calc(.8125*var(--t))/calc(1.25*var(--t)) "Commit Mono",monospace;color:var(--com);transition:color .25s}.sc .grp{font:400 calc(.75*var(--t))/calc(1.25*var(--t)) "Commit Mono",monospace;color:var(--com)}.sc:hover .num,.sc.on .num{color:var(--flare)}.sc h3{letter-spacing:-.015em;margin-bottom:.625rem;font-size:1.45rem;font-weight:400;line-height:1.85rem;color:var(--fg)}.sc p{font-size:calc(1*var(--t));line-height:calc(1.55*var(--t));color:var(--body)}@media (width<=900px){#services{padding:4.5rem 0 3.5rem}#services .sh{flex-direction:column;align-items:flex-start;gap:.875rem}#services .sh p{max-width:none}.sg{grid-template-columns:1fr}}
@@ -123,7 +188,7 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
   var wait=function(){setTimeout(function(){var h=window.__hold;if(h){h.then(leave);setTimeout(leave,8000)}else leave()},Math.max(0,MIN-(performance.now()-t0)))};
   document.readyState==="loading"?addEventListener("DOMContentLoaded",wait,{once:true}):wait();
 })();
-</script><header id="nav"><div class="wrap"><a data-go="home" href="index.html"><img alt="Veronica Groups" class="logo themed" data-src="wordmark-%m.svg" height="24" src="wordmark-dark.svg" width="116"/></a><nav aria-label="Main"><ul><li><a data-go="why-us" data-scroll="" href="#why-us">Why Us?</a></li><li><a data-go="services" data-scroll="" href="#services">Services</a></li><li><a data-go="faq" data-scroll="" href="#faq">FAQ</a></li><li class="cta"><a data-cta="nav" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start<span class="ds"> a project</span></a></li><li class="mn"><button aria-controls="mpanel" aria-expanded="false" data-close="// close" data-open="// menu" id="mbtn" type="button">// menu</button></li></ul></nav></div><div class="mpanel" id="mpanel"><ul class="ml"><li style="--i:0"><a data-go="why-us" data-scroll="" href="#why-us"><span aria-hidden="true" class="n">01</span>Why Us?</a></li><li style="--i:1"><a data-go="services" data-scroll="" href="#services"><span aria-hidden="true" class="n">02</span>Services</a></li><li style="--i:2"><a data-go="faq" data-scroll="" href="#faq"><span aria-hidden="true" class="n">03</span>FAQ</a></li></ul><div class="mfoot"><a class="mcta" data-cta="nav" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start a project</a><div class="msw"><span aria-hidden="true" class="k">// theme</span><button aria-checked="true" aria-label="Dark mode" class="tg ptg" data-mode="" role="switch" type="button"><span class="th"><svg aria-hidden="true" class="moon" viewbox="0 0 12 12"><path d="M10.2 7.6A4.6 4.6 0 0 1 4.4 1.8a4.6 4.6 0 1 0 5.8 5.8Z" fill="currentColor"></path></svg><svg aria-hidden="true" class="sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="currentColor" r="2.1" stroke="none"></circle><path d="M6 .9v1.2M6 9.9v1.2M.9 6h1.2M9.9 6h1.2M2.4 2.4l.85.85M8.75 8.75l.85.85M2.4 9.6l.85-.85M8.75 3.25l.85-.85"></path></svg></span></button></div></div></div></header><script>
+</script><header id="nav"><div class="wrap"><a data-go="home" href="index.html"><img alt="Veronica Groups" class="logo themed" data-src="wordmark-%m.svg" height="24" src="wordmark-dark.svg" width="116"/></a><nav aria-label="Main"><ul><li><a data-go="services" data-scroll="" href="#services">Services</a></li><li><a data-go="why-us" data-scroll="" href="#why-us">Why Us?</a></li><li><a data-go="faq" data-scroll="" href="#faq">FAQ</a></li><li class="cta"><a data-cta="nav" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start<span class="ds"> a project</span></a></li><li class="mn"><button aria-controls="mpanel" aria-expanded="false" data-close="// close" data-open="// menu" id="mbtn" type="button">// menu</button></li></ul></nav></div><div class="mpanel" id="mpanel"><ul class="ml"><li style="--i:0"><a data-go="why-us" data-scroll="" href="#why-us"><span aria-hidden="true" class="n">01</span>Why Us?</a></li><li style="--i:1"><a data-go="services" data-scroll="" href="#services"><span aria-hidden="true" class="n">02</span>Services</a></li><li style="--i:2"><a data-go="faq" data-scroll="" href="#faq"><span aria-hidden="true" class="n">03</span>FAQ</a></li></ul><div class="mfoot"><a class="mcta" data-cta="nav" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start a project</a></div></div></header><script>
 /* Reliable mobile navigation fallback: works independently of the Astro bundles. */
 (function () {
   var nav = document.getElementById("nav");
@@ -171,7 +236,78 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
 </style><script>
 /* light mode: right logo and toggle state from the first paint */
 (function(){if(!document.documentElement.classList.contains("light"))return;var l=document.querySelector("#nav img.themed");if(l)l.src="/wordmark-light.svg";document.querySelectorAll("[data-mode]").forEach(function(m){m.setAttribute("aria-checked","false")})})();
-</script><main id="main"><section data-section="hero" id="top"><div class="wrap"><div class="l"><div><div class="k where"><span><span class="live"></span>based in rajkot, gujarat</span><span class="clock ist-clk">--:-- IST</span></div><h1><span class="ln"><span>More than</span></span><span class="ln"><span><i>just marketing.</i></span></span></h1><p class="sub">At Veronica Groups, We don't just focus on how your brand looks. We focus on how it communicates, connects and performs.</p><div class="ctas"><a class="btn p" data-cta="hero" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start a project</a></div></div></div><div class="r"><figure class="heads"><div aria-hidden="true" class="hbox" data-labels='["// fig. a · join your team","// fig. b · make it faster","// fig. c · build it","// fig. d · fix it"]' id="heads"></div><figcaption aria-hidden="true" class="k"><span id="headlabel">// strategies that compound</span></figcaption></figure></div></div></section><section data-section="why-us" id="why-us"><div class="wrap"><div class="sh"><div><div class="k" data-fade="">// why us?</div><h2 class="hd" data-rise=""><span class="ln"><span>Why <i>us?</i></span></span></h2></div><div class="k" data-fade="">// select a pillar to inspect</div></div><div class="ed" id="why-ed"><div aria-label="Why Us?" class="tabs" id="why-tabs" role="tablist"><button aria-selected="true" class="on" data-i="0" id="why-tab-0" role="tab" type="button"><i></i><b>Built for Long-Term Growth</b></button><button aria-selected="false" data-i="1" id="why-tab-1" role="tab" type="button"><i></i><b>Strategy Before Execution</b></button><button aria-selected="false" data-i="2" id="why-tab-2" role="tab" type="button"><i></i><b>Business-Focused Thinking</b></button><button aria-selected="false" data-i="3" id="why-tab-3" role="tab" type="button"><i></i><b>A Personalized Approach</b></button></div><div class="main"><div class="why-list" id="why-list"><button class="why-item on" data-i="0" type="button"><span class="idx">01</span><span class="ttl">Built for Long-Term Growth</span></button><button class="why-item" data-i="1" type="button"><span class="idx">02</span><span class="ttl">Strategy Before Execution</span></button><button class="why-item" data-i="2" type="button"><span class="idx">03</span><span class="ttl">Business-Focused Thinking</span></button><button class="why-item" data-i="3" type="button"><span class="idx">04</span><span class="ttl">A Personalized Approach</span></button></div><div class="why-detail" id="why-detail"><div class="rk" id="why-rk">// 01 of 04</div><h3 id="why-title">Built for Long-Term Growth</h3><p id="why-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</p></div></div><div class="stat"><span id="why-status">selected · Built for Long-Term Growth</span><span><span id="why-count">01 / 04</span> · <a data-go="services" data-scroll="" href="#services">services<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"></path></svg></a></span></div></div></div></section><section data-section="services" id="services"><div class="wrap"><div class="sh"><div><div class="k" data-fade="">// our services</div><h2 class="hd" data-rise=""><span class="ln"><span>Our <i>services.</i></span></span></h2></div><p data-fade="">Strategic campaigns, brand visuals, digital growth, and modern websites tailored to how your business grows.</p></div><div class="sg" id="sgrid"><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">01</span><span class="grp">// our services</span></div><h3>Meta Ads</h3><p>Reach the right people, at the right time. We create and manage strategic advertising campaigns across Facebook and Instagram to help businesses increase visibility, generate leads and drive meaningful action.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">02</span><span class="grp">// our services</span></div><h3>Marketing Strategy</h3><p>A clear plan. A stronger direction. We develop marketing strategies tailored to your business goals, target audience and market position — helping you make smarter marketing decisions.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">03</span><span class="grp">// our services</span></div><h3>Graphic Designing</h3><p>Make your brand impossible to ignore. From social media creatives to brand visuals, we design impactful graphics that communicate your message and create a consistent visual identity.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">05</span><span class="grp">// our services</span></div><h3>Business Kickstarter</h3><p>Start strong. Build with direction. Launching a new business? We help you establish your foundation with branding, digital presence and a marketing roadmap to take your first steps with confidence.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">06</span><span class="grp">// our services</span></div><h3>Digital Marketing</h3><p>Build your presence. Grow your audience. We help businesses strengthen their online presence through digital marketing solutions that improve visibility, engagement and customer connections.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">07</span><span class="grp">// our services</span></div><h3>Website Development</h3><p>Your business deserves a powerful digital home. We create modern, responsive and user-friendly websites that showcase your brand, communicate your value and turn visitors into potential customers.</p></div></div></div></div></section><section data-section="faq" id="faq"><div class="wrap"><div class="sh"><div><div class="k" data-fade="">// faq</div><h2 class="hd" data-rise=""><span class="ln"><span>Frequently asked <i>questions.</i></span></span></h2></div><div class="k" data-fade="">// answers before we begin</div></div><div class="faq-box" id="faq-list"><div class="faq-bar"><span class="tab"><i></i>faq.md</span><span>03 entries</span></div><div class="faq-item open"><button aria-expanded="true" class="faq-q" type="button"><span class="faq-num">01</span><h3>How much does it cost to work with Veronica Groups?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Our pricing is flexible and tailored to your business goals, requirements and scope of work. Get in touch with us for a customized quote.</div></div><div class="faq-item"><button aria-expanded="false" class="faq-q" type="button"><span class="faq-num">02</span><h3>Do you offer monthly contracts?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Yes, we offer flexible service plans designed to suit different business needs. Whether you're looking for ongoing marketing support or a customized solution, we'll help you find the right plan for your brand.</div></div><div class="faq-item"><button aria-expanded="false" class="faq-q" type="button"><span class="faq-num">03</span><h3>How soon can I see results?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Results depend on your goals, industry, strategy and campaign performance. While some improvements may be visible early on, sustainable growth takes time, consistency and continuous optimization.</div></div></div></div></section></main><footer><div class="wrap"><div class="top"><img alt="Veronica Groups" class="wmi themed" data-src="wordmark-%m.svg" height="84" loading="lazy" src="wordmark-dark.svg" width="404"/><div class="r"><a class="mail" data-mail="footer" href="mailto:veronicagroup.media@gmail.com">veronicagroup.media@gmail.com</a></div></div><div class="cols"><div><div class="k">// elsewhere</div><ul><li><a data-out="instagram" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Instagram<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"></path></svg></a></li></ul></div></div><div class="bar2"><a class="up" data-go="home" data-top="" href="#top">Back to top<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M6 10.5v-9M2.5 5 6 1.5 9.5 5"></path></svg></a></div></div></footer><script>
+</script><main id="main"><section data-section="hero" id="top"><div class="wrap"><div class="l"><div><div class="k where"><span><span class="live"></span>based in rajkot, gujarat</span><span class="clock ist-clk">--:-- IST</span></div><h1><span class="ln"><span>More than</span></span><span class="ln"><span><i>just marketing.</i></span></span></h1><p class="sub">At Veronica Groups, We don't just focus on how your brand looks. We focus on how it communicates, connects and performs.</p><div class="ctas"><a class="btn p" data-cta="hero" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Start a project</a></div></div></div><div class="r"><figure class="heads"><div aria-hidden="true" class="hbox" data-labels='["// fig. a · join your team","// fig. b · make it faster","// fig. c · build it","// fig. d · fix it"]' id="heads"></div><figcaption aria-hidden="true" class="k"><span id="headlabel">// strategies that compound</span></figcaption></figure></div></div></section><section data-section="services" id="services"><div class="wrap"><div class="sh"><div><div class="k" data-fade="">// our services</div><h2 class="hd" data-rise=""><span class="ln"><span>Our <i>services.</i></span></span></h2></div><p data-fade="">Strategic campaigns, brand visuals, digital growth, and modern websites tailored to how your business grows.</p></div><div class="sg" id="sgrid"><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">01</span><span class="grp">// our services</span></div><h3>Meta Ads</h3><p>Reach the right people, at the right time. We create and manage strategic advertising campaigns across Facebook and Instagram to help businesses increase visibility, generate leads and drive meaningful action.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">02</span><span class="grp">// our services</span></div><h3>Marketing Strategy</h3><p>A clear plan. A stronger direction. We develop marketing strategies tailored to your business goals, target audience and market position — helping you make smarter marketing decisions.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">03</span><span class="grp">// our services</span></div><h3>Graphic Designing</h3><p>Make your brand impossible to ignore. From social media creatives to brand visuals, we design impactful graphics that communicate your message and create a consistent visual identity.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">05</span><span class="grp">// our services</span></div><h3>Business Kickstarter</h3><p>Start strong. Build with direction. Launching a new business? We help you establish your foundation with branding, digital presence and a marketing roadmap to take your first steps with confidence.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">06</span><span class="grp">// our services</span></div><h3>Digital Marketing</h3><p>Build your presence. Grow your audience. We help businesses strengthen their online presence through digital marketing solutions that improve visibility, engagement and customer connections.</p></div></div><div class="sc"><div class="tx"><div aria-hidden="true" class="r1"><span class="num">07</span><span class="grp">// our services</span></div><h3>Website Development</h3><p>Your business deserves a powerful digital home. We create modern, responsive and user-friendly websites that showcase your brand, communicate your value and turn visitors into potential customers.</p></div></div></div></div></section><section data-section="why-us" id="why-us">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <div class="k" data-fade="">// why us?</div>
+        <h2 class="hd" data-rise=""><span class="ln"><span>Why <i>us?</i></span></span></h2>
+      </div>
+      <div class="k" data-fade="">// select a pillar to inspect</div>
+    </div>
+    <div class="ed" id="why-ed">
+      <div aria-label="Why Us?" class="tabs" id="why-tabs" role="tablist">
+        <button aria-selected="true" class="on" data-i="0" id="why-tab-0" role="tab" type="button"><i></i><b>Built for Long-Term Growth</b></button>
+        <button aria-selected="false" data-i="1" id="why-tab-1" role="tab" type="button"><i></i><b>Strategy Before Execution</b></button>
+        <button aria-selected="false" data-i="2" id="why-tab-2" role="tab" type="button"><i></i><b>Business-Focused Thinking</b></button>
+        <button aria-selected="false" data-i="3" id="why-tab-3" role="tab" type="button"><i></i><b>A Personalized Approach</b></button>
+      </div>
+      <div class="main">
+        <div class="why-list" id="why-list">
+          <button aria-expanded="true" class="why-item on" data-i="0" type="button">
+            <span class="why-item-head">
+              <span class="why-item-meta">
+                <span class="idx">01</span>
+                <span class="ttl">Built for Long-Term Growth</span>
+              </span>
+              <span aria-hidden="true" class="mob-icon">+</span>
+            </span>
+            <span class="mob-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</span>
+          </button>
+          <button aria-expanded="false" class="why-item" data-i="1" type="button">
+            <span class="why-item-head">
+              <span class="why-item-meta">
+                <span class="idx">02</span>
+                <span class="ttl">Strategy Before Execution</span>
+              </span>
+              <span aria-hidden="true" class="mob-icon">+</span>
+            </span>
+            <span class="mob-desc">We believe every creative decision should have a purpose. We plan before we create.</span>
+          </button>
+          <button aria-expanded="false" class="why-item" data-i="2" type="button">
+            <span class="why-item-head">
+              <span class="why-item-meta">
+                <span class="idx">03</span>
+                <span class="ttl">Business-Focused Thinking</span>
+              </span>
+              <span aria-hidden="true" class="mob-icon">+</span>
+            </span>
+            <span class="mob-desc">We look beyond likes and views. Our focus is on helping your business build awareness, attract opportunities and grow.</span>
+          </button>
+          <button aria-expanded="false" class="why-item" data-i="3" type="button">
+            <span class="why-item-head">
+              <span class="why-item-meta">
+                <span class="idx">04</span>
+                <span class="ttl">A Personalized Approach</span>
+              </span>
+              <span aria-hidden="true" class="mob-icon">+</span>
+            </span>
+            <span class="mob-desc">Every business is different. We create solutions around your brand, your goals and your audience — not a one-size-fits-all formula.</span>
+          </button>
+        </div>
+        <div class="why-detail" id="why-detail">
+          <div class="rk" id="why-rk">// 01 of 04</div>
+          <h3 id="why-title">Built for Long-Term Growth</h3>
+          <p id="why-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</p>
+        </div>
+      </div>
+      <div class="stat">
+        <span id="why-status">selected · Built for Long-Term Growth</span>
+        <span><span id="why-count">01 / 04</span> · <a data-go="services" data-scroll="" href="#services">services<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"></path></svg></a></span>
+      </div>
+    </div>
+  </div>
+</section><section data-section="faq" id="faq"><div class="wrap"><div class="sh"><div><div class="k" data-fade="">// faq</div><h2 class="hd" data-rise=""><span class="ln"><span>Frequently asked <i>questions.</i></span></span></h2></div><div class="k" data-fade="">// answers before we begin</div></div><div class="faq-box" id="faq-list"><div class="faq-bar"><span class="tab"><i></i>faq.md</span><span>03 entries</span></div><div class="faq-item open"><button aria-expanded="true" class="faq-q" type="button"><span class="faq-num">01</span><h3>How much does it cost to work with Veronica Groups?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Our pricing is flexible and tailored to your business goals, requirements and scope of work. Get in touch with us for a customized quote.</div></div><div class="faq-item"><button aria-expanded="false" class="faq-q" type="button"><span class="faq-num">02</span><h3>Do you offer monthly contracts?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Yes, we offer flexible service plans designed to suit different business needs. Whether you're looking for ongoing marketing support or a customized solution, we'll help you find the right plan for your brand.</div></div><div class="faq-item"><button aria-expanded="false" class="faq-q" type="button"><span class="faq-num">03</span><h3>How soon can I see results?</h3><span aria-hidden="true" class="faq-icon">+</span></button><div class="faq-a">Results depend on your goals, industry, strategy and campaign performance. While some improvements may be visible early on, sustainable growth takes time, consistency and continuous optimization.</div></div></div></div></section></main><footer><div class="wrap"><div class="top"><img alt="Veronica Groups" class="wmi themed" data-src="wordmark-%m.svg" height="84" loading="lazy" src="wordmark-dark.svg" width="404"/><div class="r"><a class="mail" data-mail="footer" href="mailto:veronicagroup.media@gmail.com">veronicagroup.media@gmail.com</a></div></div><div class="cols"><div><div class="k">// elsewhere</div><ul><li><a data-out="instagram" href="https://www.instagram.com/veronicagroups_/" rel="noopener" target="_blank">Instagram<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"></path></svg></a></li></ul></div></div><div class="bar2"><a class="up" data-go="home" data-top="" href="#top">Back to top<svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.15" viewbox="0 0 12 12"><path d="M6 10.5v-9M2.5 5 6 1.5 9.5 5"></path></svg></a></div></div></footer><script>
 (function(){
   /* Live IST clock for Rajkot, Gujarat (Asia/Kolkata) */
   function updateIST(){
@@ -243,5 +379,54 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
       }
     });
   });
+})();
+</script><script>
+/* Slow, eased scrolling for nav + mobile-menu links (Why Us / Services / FAQ). Works on phone and desktop. */
+(function(){
+  var root=document.documentElement,raf=0,unbind=null;
+  var q;try{q=new URLSearchParams(location.search)}catch(e){q={get:function(){return null}}}
+  var reduce=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches&&q.get("motion")!=="on"};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};          /* easeInOutCubic */
+  var maxY=function(){return Math.max(0,Math.max(root.scrollHeight,document.body.scrollHeight)-innerHeight)};
+  var topOf=function(el){return Math.min(maxY(),Math.max(0,Math.round(el.getBoundingClientRect().top+pageYOffset)))};
+
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}if(unbind){unbind();unbind=null}root.style.removeProperty("scroll-behavior")}
+
+  function glide(el){
+    stop();
+    var from=pageYOffset,to=topOf(el),dist=Math.abs(to-from);
+    if(reduce()||dist<2){scrollTo(0,to);return}
+    var dur=Math.min(2200,Math.max(1200,600+dist*.5));                          /* ~1.2s - 2.2s */
+    if(window.lenis&&typeof window.lenis.scrollTo==="function"){
+      window.lenis.scrollTo(el,{duration:dur/1000,easing:ease,force:true});return
+    }
+    root.style.setProperty("scroll-behavior","auto");
+    var t0=performance.now();
+    /* user grabbing the page (touch / wheel / keys) cancels the glide so it never fights them */
+    var evs=["wheel","touchstart","keydown","mousedown"],cancel=function(){stop()};
+    evs.forEach(function(n){addEventListener(n,cancel,{passive:true})});
+    unbind=function(){evs.forEach(function(n){removeEventListener(n,cancel)})};
+    (function step(now){
+      var p=Math.min(1,(now-t0)/dur);
+      var live=topOf(el);                                                       /* re-measure: layout may shift mid-scroll */
+      scrollTo(0,from+(live-from)*ease(p));
+      if(p<1){raf=requestAnimationFrame(step)}
+      else{raf=0;scrollTo(0,live);stop();try{el.setAttribute("tabindex","-1");el.focus({preventScroll:true})}catch(e){}}
+    })(t0);
+  }
+
+  window.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a||a.classList.contains("skip"))return;
+    var id=decodeURIComponent(a.getAttribute("href").slice(1));
+    var el=id&&document.getElementById(id);
+    if(!el)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    var nav=document.getElementById("nav"),btn=document.getElementById("mbtn");
+    if(nav&&btn&&nav.classList.contains("open"))btn.click();                    /* close the phone menu first */
+    glide(el);
+    try{history.pushState(null,"","#"+id)}catch(err){}
+  },true);
 })();
 </script><script src="_astro/Base.astro_astro_type_script_index_0_lang.BFygZm5W.js" type="module"></script><script src="_astro/index.astro_astro_type_script_index_0_lang.CvaFGwaK.js" type="module"></script></body></html>
