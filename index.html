@@ -36,7 +36,6 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
 
 .ed{border:1px solid var(--line);border-radius:.625rem;transition:border-color .5s;overflow:hidden}
 /* Why Us section */
-/* Why Us section */
 #why-us { padding: 6.5rem 0 3.5rem; }
 #why-us .sh { justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2rem; display: flex; }
 #why-us .ed { display: grid; grid-template-rows: 2.875rem auto 2.125rem; background: var(--bg); }
@@ -48,30 +47,78 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
 #why-us .tabs button.on i, #why-us .tabs button[aria-selected="true"] i { transform: scale(1); }
 #why-us .tabs button b { font: 500 calc(.9375*var(--t))/1.2 "General Sans", sans-serif; letter-spacing: -.005em; }
 
-#why-us .main { display: grid; grid-template-columns: 22rem 1fr; min-height: 0; }
+#why-us .main { display: grid; grid-template-columns: minmax(18rem, 1fr) 3fr; min-height: 0; }
 #why-us .why-list { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-#why-us .why-item { border-bottom: 1px solid var(--line); padding: 1.25rem 1.5rem; text-align: left; transition: background .25s, border-color .25s; display: flex; flex-direction: column; gap: .35rem; position: relative; width: 100%; }
+#why-us .why-item { border-bottom: 1px solid var(--line); padding: 1.25rem 1.5rem; text-align: left; transition: background .25s, border-color .25s; display: flex; flex-direction: column; gap: .45rem; position: relative; width: 100%; }
 #why-us .why-item:last-child { border-bottom: 0; }
 #why-us .why-item:hover { background: var(--cell); }
 #why-us .why-item.on { background: var(--cell); box-shadow: inset 3px 0 0 var(--flare); }
-#why-us .why-item-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: .75rem; }
-#why-us .why-item-meta { display: flex; flex-direction: column; gap: .35rem; }
-#why-us .why-item .idx { font: 400 calc(.75*var(--t))/1 "Commit Mono", monospace; color: var(--com); }
+
+#why-us .why-item-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; }
+#why-us .why-item-meta { display: flex; flex-direction: column; gap: .3rem; min-width: 0; flex: 1; }
+#why-us .why-item .idx { font: 400 calc(.75*var(--t))/1 "Commit Mono", monospace; color: var(--com); transition: color .25s; }
 #why-us .why-item.on .idx { color: var(--flt); }
 #why-us .why-item .ttl { font-size: calc(1.0625*var(--t)); font-weight: 500; color: var(--fg); line-height: 1.35; }
-#why-us .why-item .mob-icon { display: none; font: 400 calc(1.125*var(--t))/1 "Commit Mono", monospace; color: var(--com); transition: transform .25s, color .25s; }
-#why-us .why-item .mob-desc { display: none; }
+#why-us .why-item .sub-copy { font-size: calc(.875*var(--t)); line-height: 1.45; color: var(--body); max-width: 34ch; }
 
-#why-us .why-detail { padding: 2rem 2.25rem; display: flex; flex-direction: column; justify-content: center; gap: .875rem; }
+#why-us .why-item-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--bg);
+  color: var(--com);
+  display: grid;
+  place-items: center;
+  transition: border-color .25s, color .25s, background .25s, transform .25s cubic-bezier(.2,.7,.2,1);
+}
+#why-us .why-item:hover .why-item-icon,
+#why-us .why-item.on .why-item-icon {
+  border-color: var(--flare);
+  color: var(--flt);
+  background: var(--cell);
+  transform: translateY(-2px);
+}
+#why-us .why-item-icon svg { width: 1.75rem; height: 1.75rem; }
+
+#why-us .why-detail {
+  padding: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+}
+#why-us .why-detail-copy { display: flex; flex-direction: column; gap: .875rem; min-width: 0; }
 #why-us .why-detail .rk { font: 400 calc(.75*var(--t))/1.2 "Commit Mono", monospace; color: var(--com); }
 #why-us .why-detail h3 { font-size: 2rem; font-weight: 400; line-height: 2.4rem; letter-spacing: -.025em; color: var(--fg); }
-#why-us .why-detail p { font-size: calc(1.125*var(--t)); line-height: 1.65; color: var(--body); max-width: 44rem; }
+#why-us .why-detail p { font-size: calc(1.125*var(--t)); line-height: 1.65; color: var(--body); max-width: 40rem; }
+
+#why-us .why-hero-icon {
+  width: 7.5rem;
+  height: 7.5rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--cell);
+  color: var(--flt);
+  display: grid;
+  place-items: center;
+  transition: border-color .25s, transform .3s cubic-bezier(.2,.7,.2,1);
+}
+#why-us .why-detail:hover .why-hero-icon { border-color: var(--flare); transform: translateY(-3px); }
+#why-us .why-hero-icon svg { width: 4rem; height: 4rem; }
 
 #why-us .stat { padding: 0 calc(1.25*var(--t)); height: 2.125rem; background: var(--cell); border-top: 1px solid var(--line); font: 400 calc(.75*var(--t))/1 "Commit Mono", monospace; color: var(--com); justify-content: space-between; align-items: center; display: flex; gap: .75rem; }
 #why-us .stat a { color: var(--fg); flex: none; }
 #why-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Mobile-friendly inline accordion layout */
+@media (width <= 1120px) {
+  #why-us .why-detail { grid-template-columns: 1fr; align-items: start; gap: 1.5rem; }
+  #why-us .why-hero-icon { width: 5.5rem; height: 5.5rem; }
+  #why-us .why-hero-icon svg { width: 2.85rem; height: 2.85rem; }
+}
+
 @media (width <= 900px) {
   #why-us { padding: 4.5rem 0 2.5rem; }
   #why-us .sh { flex-direction: column; align-items: flex-start; gap: .75rem; }
@@ -80,16 +127,9 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
   #why-us .why-detail { display: none; }
   #why-us .main { grid-template-columns: 1fr; }
   #why-us .why-list { border-right: 0; }
-  #why-us .why-item { padding: 1.25rem; gap: .625rem; }
-  #why-us .why-item .mob-icon { display: inline-block; }
-  #why-us .why-item.on .mob-icon { color: var(--flt); transform: rotate(45deg); }
-  #why-us .why-item.on .mob-desc {
-    display: block;
-    font-size: calc(.9375*var(--t));
-    line-height: 1.6;
-    color: var(--body);
-    padding-top: .25rem;
-  }
+  #why-us .why-item { padding: 1.25rem; }
+  #why-us .why-item-icon { width: 3.25rem; height: 3.25rem; }
+  #why-us .why-item-icon svg { width: 1.6rem; height: 1.6rem; }
   #why-us .stat { padding: 0 1rem; height: 2.375rem; }
 }
 
@@ -255,50 +295,68 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
       <div class="main">
         <div class="why-list" id="why-list">
           <button aria-expanded="true" class="why-item on" data-i="0" type="button">
-            <span class="why-item-head">
+            <span class="why-item-row">
               <span class="why-item-meta">
                 <span class="idx">01</span>
                 <span class="ttl">Built for Long-Term Growth</span>
+                <span class="sub-copy">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</span>
               </span>
-              <span aria-hidden="true" class="mob-icon">+</span>
+              <span aria-hidden="true" class="why-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket preview-icon"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+
+              </span>
             </span>
-            <span class="mob-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</span>
           </button>
+
           <button aria-expanded="false" class="why-item" data-i="1" type="button">
-            <span class="why-item-head">
+            <span class="why-item-row">
               <span class="why-item-meta">
                 <span class="idx">02</span>
                 <span class="ttl">Strategy Before Execution</span>
+                <span class="sub-copy">We believe every creative decision should have a purpose. We plan before we create.</span>
               </span>
-              <span aria-hidden="true" class="mob-icon">+</span>
+              <span aria-hidden="true" class="why-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chess-knight preview-icon"><path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456"/><path d="m15 5 1.425-1.425"/><path d="m17 8 1.53-1.53"/><path d="M9.713 12.185 7 18"/></svg>
+              </span>
             </span>
-            <span class="mob-desc">We believe every creative decision should have a purpose. We plan before we create.</span>
           </button>
+
           <button aria-expanded="false" class="why-item" data-i="2" type="button">
-            <span class="why-item-head">
+            <span class="why-item-row">
               <span class="why-item-meta">
                 <span class="idx">03</span>
                 <span class="ttl">Business-Focused Thinking</span>
+                <span class="sub-copy">We look beyond likes and views. Our focus is on helping your business build awareness, attract opportunities and grow.</span>
               </span>
-              <span aria-hidden="true" class="mob-icon">+</span>
+              <span aria-hidden="true" class="why-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake preview-icon"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+              </span>
             </span>
-            <span class="mob-desc">We look beyond likes and views. Our focus is on helping your business build awareness, attract opportunities and grow.</span>
           </button>
+
           <button aria-expanded="false" class="why-item" data-i="3" type="button">
-            <span class="why-item-head">
+            <span class="why-item-row">
               <span class="why-item-meta">
                 <span class="idx">04</span>
                 <span class="ttl">A Personalized Approach</span>
+                <span class="sub-copy">Every business is different. We create solutions around your brand, your goals and your audience — not a one-size-fits-all formula.</span>
               </span>
-              <span aria-hidden="true" class="mob-icon">+</span>
+              <span aria-hidden="true" class="why-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-2 preview-icon"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+              </span>
             </span>
-            <span class="mob-desc">Every business is different. We create solutions around your brand, your goals and your audience — not a one-size-fits-all formula.</span>
           </button>
         </div>
+
         <div class="why-detail" id="why-detail">
-          <div class="rk" id="why-rk">// 01 of 04</div>
-          <h3 id="why-title">Built for Long-Term Growth</h3>
-          <p id="why-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</p>
+          <div class="why-detail-copy">
+            <div class="rk" id="why-rk">// 01 of 04</div>
+            <h3 id="why-title">Built for Long-Term Growth</h3>
+            <p id="why-desc">We aim to build strong brand foundations and lasting relationships, not just short-term attention.</p>
+          </div>
+          <div aria-hidden="true" class="why-hero-icon" id="why-hero-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket preview-icon"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+          </div>
         </div>
       </div>
       <div class="stat">
@@ -332,6 +390,7 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
   var rk=document.getElementById("why-rk");
   var title=document.getElementById("why-title");
   var desc=document.getElementById("why-desc");
+  var heroIcon=document.getElementById("why-hero-icon");
   var status=document.getElementById("why-status");
   var count=document.getElementById("why-count");
 
@@ -344,12 +403,18 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
       t.setAttribute("aria-selected",active?"true":"false");
     });
     cards.forEach(function(c,k){
-      c.classList.toggle("on",k===idx);
+      var active=k===idx;
+      c.classList.toggle("on",active);
+      c.setAttribute("aria-expanded",active?"true":"false");
     });
     var num=String(idx+1).padStart(2,"0");
     if(rk)rk.textContent="// "+num+" of 04";
     if(title)title.textContent=items[idx].title;
     if(desc)desc.textContent=items[idx].desc;
+    if(heroIcon&&cards[idx]){
+      var srcSvg=cards[idx].querySelector(".why-item-icon svg");
+      if(srcSvg)heroIcon.innerHTML=srcSvg.outerHTML;
+    }
     if(status)status.textContent="selected · "+items[idx].title;
     if(count)count.textContent=num+" / 04";
   }
@@ -430,3 +495,4 @@ p,li,.desc{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.nw{white-space:nowrap}.l
   },true);
 })();
 </script><script src="_astro/Base.astro_astro_type_script_index_0_lang.BFygZm5W.js" type="module"></script><script src="_astro/index.astro_astro_type_script_index_0_lang.CvaFGwaK.js" type="module"></script></body></html>
+```[cite: 1]
